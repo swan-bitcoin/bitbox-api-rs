@@ -35,6 +35,9 @@ type AttestationResult = {
   bootloaderHash?: string;
   // Hex identifier of the vendor root key that signed the device certificate, when the device answered.
   rootPubkeyIdentifier?: string;
+  // Hex P-256 device attestation pubkey (X || Y, 64 bytes), only when `verified` is true. Set at the
+  // factory and unique per device; a reset or restore does not change it.
+  devicePubkey?: string;
   // Why verification failed, when it did.
   failure?: string;
 };

@@ -9,6 +9,8 @@ for (const method of methods) {
   assert(types.includes(`${method}(`), `Missing declaration: ${method}`);
 }
 assert(js.includes('bitbox02ConnectAnyWebHID'), 'Missing WebHID connection');
+// Swan stores a hash of this key to know which BitBox02 holds a vault key.
+assert(types.includes('devicePubkey?: string'), 'Missing AttestationResult.devicePubkey');
 const module = await WebAssembly.compile(readFileSync('pkg/bitbox_api_bg.wasm'));
 const exports = new Set(WebAssembly.Module.exports(module).map(({ name }) => name));
 for (const name of ['bitbox_close', 'bitbox_performAttestation', 'bitbox02ConnectAnyWebHID', 'pairedbitbox_createBackup', 'pairedbitbox_setPassword', 'bootloader_flashSignedFirmware']) {

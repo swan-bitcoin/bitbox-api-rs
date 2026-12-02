@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+- `BitBox.performAttestation()` also returns `devicePubkey`, the device's attestation key in hex,
+  which identifies the device across resets and restores
 - add `BitBox.close()` so a device that fails `performAttestation()` can be released before
   unlock and pairing
 - add `bitbox02ConnectAnyWebHID()` returning a `Connection` that tells firmware mode from bootloader

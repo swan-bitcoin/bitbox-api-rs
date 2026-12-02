@@ -16,7 +16,9 @@ branch name. Platform/compiler differences can change the artifact bytes;
 compare hashes only with the same toolchain and platform.
 
 The previous webapp artifact was labelled `0.13.0-swan-poc.3` while NPM_VERSION
-still said `0.13.0`. This build uses `0.13.0-swan-poc.4` consistently.
+still said `0.13.0`. NPM_VERSION carries the `-swan-poc.N` label since
+`0.13.0-swan-poc.4`. `0.13.0-swan-poc.5` adds `devicePubkey` to the result of
+`performAttestation()`.
 
 Run the existing `./ci.sh` and `make build-sandbox` checks. Simulator tests need
 Linux amd64; an arm64 run does not verify simulator behavior. CI retains the

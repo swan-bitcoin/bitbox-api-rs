@@ -174,6 +174,8 @@ struct AttestationResultJs {
     #[serde(skip_serializing_if = "Option::is_none")]
     root_pubkey_identifier: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    device_pubkey: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     failure: Option<String>,
 }
 
@@ -318,6 +320,13 @@ impl BitBox {
                 .attestation
                 .as_ref()
                 .map(|a| hex::encode(a.root_pubkey_identifier)),
+            // Only a verified key identifies the device: an unverified answer can carry another
+            // device's public key.
+            device_pubkey: result
+                .attestation
+                .as_ref()
+                .filter(|_| result.verification.is_ok())
+                .map(|a| hex::encode(a.device_pubkey)),
             failure: result.verification.err().map(|e| e.to_string()),
         };
         Ok(serde_wasm_bindgen::to_value(&js).unwrap().into())
